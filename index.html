@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Alisha ❤️</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 50%, #a18cd1 100%);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      color: #fff;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* Floating Hearts Animation */
+    .heart {
+      position: absolute;
+      font-size: 25px;
+      color: #ff4d94;
+      opacity: 0.8;
+      pointer-events: none;
+      animation: floatHeart linear infinite;
+      text-shadow: 0 0 10px rgba(255, 77, 148, 0.6);
+    }
+
+    @keyframes floatHeart {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.9;
+      }
+      90% {
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(-100px) rotate(25deg);
+        opacity: 0;
+      }
+    }
+
+    .container {
+      text-align: center;
+      max-width: 90%;
+      z-index: 10;
+      padding: 30px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 25px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    #text {
+      font-size: 28px;
+      line-height: 1.6;
+      min-height: 220px;
+      margin-bottom: 30px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .emoji {
+      font-size: 32px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div id="text"></div>
+  </div>
+
+  <!-- Music -->
+  <audio id="bgMusic" loop autoplay>
+    <source src="https://assets.mixkit.co/music/preview/123/123.mp3" type="audio/mpeg">
+    <!-- Agar upar wala na chale to yeh try kar sakte ho (free romantic piano): 
+    https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3 -->
+  </audio>
+
+  <script>
+    // Tumhari lines (jo tune di thi)
+    const lines = [
+      "Alisha... 🌟",
+      "Aapse baat karna har baar mera din badal deta hai...",
+      "Aapki muskurahat aur baatein mujhe ek alag hi sukoon deti hain...",
+      "Pichhle kuch time se main notice kar raha hoon ki aap mere liye bahut important ho gayi hain...",
+      "Har chhoti si baat mein aap yaad aa jaati hain, aur dil khush ho jaata hai...",
+      "Maine bahut socha, aur ab dil yeh keh raha hai ki...",
+      "Aap meri zindagi ka woh khoobsurat hissa ban sakti hain jiske saath har pal aur bhi pyara lage...",
+      "Kya aap meri zindagi mein aur zyada jagah banaengi... aur hum saath mein yeh feeling ko badha sakein? 💕"
+    ];
+
+    const speed = [65, 60, 70, 55, 65, 50, 60, 45]; // last line slow for impact
+
+    let i = 0;
+    let j = 0;
+    let currentLine = "";
+
+    function typeEffect() {
+      const textElement = document.getElementById("text");
+
+      if (i < lines.length) {
+        if (j < lines[i].length) {
+          currentLine += lines[i].charAt(j);
+          textElement.innerHTML = currentLine;
+          j++;
+          setTimeout(typeEffect, speed[i] || 60);
+        } else {
+          // Next line
+          setTimeout(() => {
+            i++;
+            j = 0;
+            currentLine = "";
+            typeEffect();
+          }, 800); // pause between lines
+        }
+      }
+    }
+
+    // Create floating hearts
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤️";
+      
+      // Random position & animation duration
+      const leftPos = Math.random() * 100;
+      heart.style.left = `${leftPos}vw`;
+      heart.style.animationDuration = `${Math.random() * 8 + 9}s`; // 9 to 17 seconds
+      
+      // Random size
+      const size = Math.random() * 18 + 22;
+      heart.style.fontSize = `${size}px`;
+      
+      document.body.appendChild(heart);
+
+      // Remove after animation
+      setTimeout(() => {
+        heart.remove();
+      }, 18000);
+    }
+
+    // Start everything
+    window.onload = function() {
+      // Start typing
+      typeEffect();
+
+      // Start floating hearts (more in beginning)
+      for (let k = 0; k < 8; k++) {
+        setTimeout(createHeart, k * 300);
+      }
+      
+      // Continue creating hearts
+      setInterval(() => {
+        if (Math.random() > 0.3) createHeart();
+      }, 600);
+
+      // Music control (some browsers block autoplay, so this helps)
+      const music = document.getElementById("bgMusic");
+      music.volume = 0.35; // soft volume
+      
+      // If music doesn't play automatically, user can click anywhere once
+      document.body.addEventListener('click', () => {
+        if (music.paused) music.play();
+      }, { once: true });
+    };
+  </script>
+</body>
+</html>
